@@ -899,16 +899,20 @@ function renderGenreGrid() {
     const answered = Object.keys(curMap).length;
     const correct = Object.values(curMap).filter(v => v === true).length;
     const pct = answered > 0 ? Math.round(correct / answered * 100) : 0;
-    // 前回（直前に完了した周）の正解率は周回履歴から算出
-    let prevAns = 0, prevOk = 0;
-    if(laps > 0) {
+    // 前回（直前に完了した周）・前々回（その1つ前の周）の正解数は周回履歴から算出
+    const lapScore = (lap) => {
+      if(lap < 0) return '--';
+      let ans = 0, ok = 0;
       Object.values((state._history && state._history[g.id]) || {}).forEach(h => {
-        const v = Array.isArray(h) ? h[laps - 1] : undefined;
-        if(v === true || v === false) { prevAns++; if(v) prevOk++; }
+        const v = Array.isArray(h) ? h[lap] : undefined;
+        if(v === true || v === false) { ans++; if(v) ok++; }
       });
-    }
-    const prevPct = prevAns > 0 ? `${prevOk}/${total}` : '--';
+      return ans > 0 ? `${ok}/${total}` : '--';
+    };
+    const prevPct = lapScore(laps - 1);
     const prevDate = laps > 0 ? lapDateOf(g.id, laps - 1) : '';
+    const prev2Pct = lapScore(laps - 2);
+    const prev2Date = laps > 1 ? lapDateOf(g.id, laps - 2) : '';
     const curDate = answered >= total ? lapDateOf(g.id, laps) : '';
     const savedSess = (state._session && state._session[g.id]) || null;
     const pos = (savedSess && typeof savedSess.qIdx === 'number' && savedSess.qIdx >= 0 && savedSess.qIdx < total)
@@ -935,6 +939,7 @@ function renderGenreGrid() {
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
         <div class="genre-score genre-score2">
           <span class="genre-score-label">正解数</span>
+          <div class="genre-score-row prev"><span class="dt">${prev2Date || ''}</span><span class="lbl">前々回</span><span class="pc">${prev2Pct}</span></div>
           <div class="genre-score-row prev"><span class="dt">${prevDate || ''}</span><span class="lbl">前回</span><span class="pc">${prevPct}</span></div>
           <div class="genre-score-row" style="color:${ballColor}"><span class="dt">${curDate || ''}</span><span class="lbl">今回</span><span class="pc">${answered>0?`${correct}/${total}`:'--'}</span></div>
         </div>
