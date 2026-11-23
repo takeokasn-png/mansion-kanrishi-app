@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mansionkanrishi-v102';
+const CACHE_NAME = 'mansionkanrishi-v104';
 const ASSETS = [
   '/mansion-kanrishi-app/',
   '/mansion-kanrishi-app/index.html',

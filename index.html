@@ -309,6 +309,53 @@ body.dark-mode .wrong-group-body .list-item{border-color:#333;}
 .nav-btn svg{width:22px;height:22px;}
 .nav-badge{position:absolute;top:6px;right:calc(50% - 18px);background:var(--orange);color:#fff;border-radius:10px;font-size:10px;font-weight:700;padding:1px 5px;min-width:16px;text-align:center;}
 
+/* ===== カレンダー ===== */
+.cal-wrap{--cal-sat:#1565c0;--cal-sun:#c62828;--cal-sat-bg:rgba(21,101,192,.07);--cal-sun-bg:rgba(198,40,40,.07);--cal-line:#e3e5ea;width:100%;max-width:760px;margin:0 auto;padding:12px 8px calc(var(--safe-bottom) + 24px);color:var(--text);}
+body.dark-mode .cal-wrap{--cal-sat:#64b5f6;--cal-sun:#ef9a9a;--cal-sat-bg:rgba(100,181,246,.1);--cal-sun-bg:rgba(239,154,154,.1);--cal-line:#333;}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}
+.cal-nav button{border:1px solid var(--cal-line);background:var(--card);color:var(--text);border-radius:10px;min-width:44px;height:38px;font-size:15px;font-weight:700;cursor:pointer;}
+.cal-nav .cal-month{flex:1;text-align:center;font-size:18px;font-weight:800;}
+.cal-nav .cal-month small{font-size:12px;font-weight:600;color:var(--sub);margin-left:4px;}
+.cal-nav .cal-now{font-size:12px;padding:0 10px;}
+.cal-board{background:var(--card);border:1px solid var(--cal-line);border-radius:12px;overflow:hidden;}
+.cal-week,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));}
+.cal-week div{text-align:center;font-size:12px;font-weight:700;padding:6px 0;border-bottom:1px solid var(--cal-line);color:var(--sub);}
+.cal-week .sun{color:var(--cal-sun);}
+.cal-week .sat{color:var(--cal-sat);}
+.cal-cell{min-width:0;min-height:72px;padding:3px 2px;border:none;border-right:1px solid var(--cal-line);border-bottom:1px solid var(--cal-line);background:none;color:var(--text);display:flex;flex-direction:column;align-items:stretch;gap:2px;text-align:left;font-family:inherit;cursor:pointer;position:relative;}
+.cal-cell:nth-child(7n){border-right:none;}
+.cal-cell.blank{cursor:default;}
+.cal-cell.sat{background:var(--cal-sat-bg);}
+.cal-cell.sun,.cal-cell.hol{background:var(--cal-sun-bg);}
+.cal-cell.sel{box-shadow:inset 0 0 0 2px #ff9800;}
+.cal-num{font-size:13px;font-weight:700;line-height:20px;width:20px;height:20px;text-align:center;border-radius:50%;align-self:center;}
+.cal-cell.sat .cal-num{color:var(--cal-sat);}
+.cal-cell.sun .cal-num,.cal-cell.hol .cal-num{color:var(--cal-sun);}
+.cal-cell.today .cal-num{background:var(--primary);color:#fff;}
+body.dark-mode .cal-cell.today .cal-num{background:#7986cb;color:#fff;}
+.cal-hol{font-size:8px;line-height:10px;text-align:center;color:var(--cal-sun);white-space:nowrap;overflow:hidden;}
+.cal-exam{font-size:9px;line-height:14px;font-weight:800;text-align:center;color:#fff;background:#d84315;border-radius:3px;white-space:nowrap;overflow:hidden;}
+.cal-chip{font-size:9px;line-height:13px;font-weight:700;padding-left:2px;border-left:3px solid;border-radius:2px;white-space:nowrap;overflow:hidden;color:var(--text);}
+.cal-more{font-size:9px;line-height:11px;text-align:center;color:var(--sub);}
+.cal-legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--sub);padding:8px 4px 2px;}
+.cal-legend span{display:inline-flex;align-items:center;gap:4px;}
+.cal-legend i{width:11px;height:11px;border-radius:3px;display:inline-block;}
+.cal-panel{background:var(--card);border:1px solid var(--cal-line);border-radius:12px;padding:12px;margin-top:10px;}
+.cal-panel h3{font-size:14px;font-weight:800;margin-bottom:8px;}
+.cal-panel h3 small{font-size:12px;font-weight:700;color:var(--cal-sun);margin-left:6px;}
+.cal-none{font-size:13px;color:var(--sub);}
+.cal-row{display:flex;align-items:center;gap:8px;padding:7px 0 7px 8px;border-left:4px solid;margin-bottom:6px;font-size:13px;}
+.cal-row:last-child{margin-bottom:0;}
+.cal-row .d{flex:none;font-size:12px;font-weight:700;color:var(--sub);width:38px;}
+.cal-row .n{flex:1;min-width:0;font-weight:700;line-height:1.4;}
+.cal-row .n small{display:block;font-size:11px;font-weight:600;color:var(--sub);}
+.cal-row .s{flex:none;font-size:14px;font-weight:800;}
+.cal-row .s.pass{color:#2e7d32;}
+body.dark-mode .cal-row .s.pass{color:#81c784;}
+.cal-row.exam{border-left-color:#d84315;color:#d84315;}
+body.dark-mode .cal-row.exam{color:#ffab91;}
+.cal-note{font-size:11px;line-height:1.6;color:var(--sub);margin-top:8px;}
+
 /* ===== SEARCH ===== */
 .search-bar{padding:10px 16px 4px;position:relative;}
 .search-input{width:100%;padding:10px 40px 10px 14px;border-radius:12px;border:none;font-size:14px;background:rgba(255,255,255,.18);color:#fff;outline:none;}
@@ -361,6 +408,9 @@ body.dark-mode .wrong-group-body .list-item{border-color:#333;}
   .search-result-q{font-size:15px;}
   .list-item-q,.list-item-a{font-size:calc(16px * var(--fs,1));line-height:1.8;}
   .result-screen-body{max-width:640px;width:100%;margin:0 auto;}
+  .cal-cell{min-height:92px;padding:4px;}
+  .cal-chip,.cal-exam{font-size:11px;line-height:16px;}
+  .cal-hol{font-size:10px;line-height:13px;}
 }
 </style>
 </head>
@@ -411,6 +461,10 @@ body.dark-mode .wrong-group-body .list-item{border-color:#333;}
     <button class="nav-btn" onclick="showWrongList()">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
       間違い一覧
+    </button>
+    <button class="nav-btn" onclick="showCalendar()">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>
+      カレンダー
     </button>
     <button class="nav-btn" onclick="resetAll()">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
@@ -527,6 +581,34 @@ body.dark-mode .wrong-group-body .list-item{border-color:#333;}
     <div class="quiz-title">間違い一覧</div>
   </div>
   <div class="item-list" id="wrongList"></div>
+</div>
+
+<!-- CALENDAR SCREEN -->
+<div id="calendarScreen" class="screen" style="background:var(--bg);">
+  <div class="list-header">
+    <button class="back-btn" onclick="showHome()">＜ 戻る</button>
+    <div class="quiz-title">カレンダー</div>
+  </div>
+  <div class="cal-wrap">
+    <div class="cal-nav">
+      <button onclick="calMove(-1)" aria-label="前の月">‹</button>
+      <div class="cal-month" id="calMonth"></div>
+      <button class="cal-now" onclick="calGoToday()">今日</button>
+      <button onclick="calMove(1)" aria-label="次の月">›</button>
+    </div>
+    <div class="cal-board">
+      <div class="cal-week"><div class="sun">日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div class="sat">土</div></div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+    <div class="cal-legend">
+      <span><i style="background:var(--cal-sun)"></i>日曜・祝日</span>
+      <span><i style="background:var(--cal-sat)"></i>土曜</span>
+      <span><i style="background:#d84315"></i>試験日</span>
+      <span><i style="background:var(--primary)"></i>今日</span>
+    </div>
+    <div class="cal-panel" id="calDay"></div>
+    <div class="cal-panel" id="calList"></div>
+  </div>
 </div>
 
 <!-- REVIEW SCREEN -->
@@ -654,10 +736,11 @@ function startQuizFromSearch(genreIdx, qIdx) {
 }
 
 function updateCountdown() {
-  const exam = new Date('2026-11-29');
+  // 日本時間の日付どうしで比較する（'2026-11-29' 形式だと9時扱いになり1日多くなる）
+  const exam = new Date(2026, 10, 29);
   const today = new Date();
   today.setHours(0,0,0,0);
-  const diff = Math.ceil((exam - today) / 86400000);
+  const diff = Math.round((exam - today) / 86400000);
   const el = document.getElementById('examCountdown');
   if(!el) return;
   if(diff > 0) {
@@ -667,6 +750,156 @@ function updateCountdown() {
   } else {
     el.innerHTML = `<span class="exam-date">試験日：2026年11月29日（日）</span><span>試験終了</span>`;
   }
+}
+
+// ===== カレンダー =====
+const EXAM_DAYS = {'2026-11-29': 'マンション管理士試験'};
+const CAL_DOW = ['日','月','火','水','木','金','土'];
+let calY = 0, calM = 0, calSel = null;
+
+function calISO(y, m, d) {
+  return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+}
+// 祝日法にもとづく祝日（振替休日・国民の休日を含む）
+const _holidayCache = {};
+function holidaysOf(y) {
+  if(_holidayCache[y]) return _holidayCache[y];
+  const monday = (m, n) => 1 + ((8 - new Date(y, m, 1).getDay()) % 7) + (n - 1) * 7;
+  const k = y - 1980, leap = Math.floor(k / 4);
+  const base = [
+    [0, 1, '元日'], [0, monday(0, 2), '成人の日'], [1, 11, '建国記念の日'], [1, 23, '天皇誕生日'],
+    [2, Math.floor(20.8431 + 0.242194 * k) - leap, '春分の日'], [3, 29, '昭和の日'],
+    [4, 3, '憲法記念日'], [4, 4, 'みどりの日'], [4, 5, 'こどもの日'], [6, monday(6, 3), '海の日'],
+    [7, 11, '山の日'], [8, monday(8, 3), '敬老の日'],
+    [8, Math.floor(23.2488 + 0.242194 * k) - leap, '秋分の日'], [9, monday(9, 2), 'スポーツの日'],
+    [10, 3, '文化の日'], [10, 23, '勤労感謝の日']
+  ];
+  const h = {};
+  base.forEach(([m, d, n]) => { h[calISO(y, m, d)] = n; });
+  // 前日と翌日が祝日に挟まれた平日は国民の休日
+  base.forEach(([m, d]) => {
+    const mid = new Date(y, m, d + 1), next = new Date(y, m, d + 2);
+    const midISO = calISO(mid.getFullYear(), mid.getMonth(), mid.getDate());
+    const nextISO = calISO(next.getFullYear(), next.getMonth(), next.getDate());
+    if(!h[midISO] && h[nextISO] && mid.getDay() !== 0) h[midISO] = '国民の休日';
+  });
+  // 祝日が日曜なら、その後の最初の平日が振替休日
+  base.forEach(([m, d]) => {
+    if(new Date(y, m, d).getDay() !== 0) return;
+    let t = new Date(y, m, d + 1);
+    while(h[calISO(t.getFullYear(), t.getMonth(), t.getDate())]) t = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1);
+    h[calISO(t.getFullYear(), t.getMonth(), t.getDate())] = '振替休日';
+  });
+  return (_holidayCache[y] = h);
+}
+// カレンダーのマスに入る短い問題集名
+function calShortName(g) {
+  const kk = g.id.match(/^r(\d+)_kakomon$/);
+  if(kk) return 'R' + kk[1];
+  const name = g.name.replace(/\s*（\d+問）$/, '').replace(/^R\d+\s*/, '');
+  let m = name.match(/(TAC|LEC).*第(\d+)回/);
+  if(m) return m[1] + m[2];
+  m = name.match(/^(.+?)\s*基礎答練/);
+  if(m) return '基礎' + m[1].split('・')[0];
+  if(name.indexOf('チャレンジ') >= 0) return 'チャレ';
+  return name.slice(0, 4);
+}
+// 完了した周を日付ごとにまとめる（日付の記録がない周は別に数える）
+function calendarRecords() {
+  const byDay = {};
+  let undated = 0;
+  GENRES.forEach(g => {
+    const laps = (state._laps && state._laps[g.id]) || 0;
+    const dates = (state._lapDates && state._lapDates[g.id]) || {};
+    for(let lap = 0; lap <= laps; lap++) {
+      if(lap === laps && !isCurLapDone(g)) continue;
+      const iso = dates[lap];
+      if(!iso) { undated++; continue; }
+      let ok = 0;
+      if(lap === laps) {
+        ok = Object.values((state._cur && state._cur[g.id]) || {}).filter(v => v === true).length;
+      } else {
+        Object.values((state._history && state._history[g.id]) || {}).forEach(h => { if(Array.isArray(h) && h[lap] === true) ok++; });
+      }
+      (byDay[iso] = byDay[iso] || []).push({g, lap, ok, total: g.questions.length, color: genreBallColor(g)});
+    }
+  });
+  return {byDay, undated};
+}
+function calRowHtml(r, dayLabel) {
+  const pass = PASS_SCORE[r.g.id];
+  const sub = `${r.lap + 1}周目${pass ? ` ・合格点 ${pass}点` : ''}`;
+  return `<div class="cal-row" style="border-left-color:${r.color}">
+    ${dayLabel ? `<span class="d">${dayLabel}</span>` : ''}
+    <span class="n">${r.g.name.replace(/\s*（\d+問）$/, '')}<small>${sub}</small></span>
+    <span class="s${pass && r.ok >= pass ? ' pass' : ''}">${r.ok}/${r.total}</span>
+  </div>`;
+}
+function showCalendar() {
+  calGoToday();
+  showScreen('calendarScreen');
+  window.scrollTo(0, 0);
+}
+function calGoToday() {
+  const t = new Date();
+  calY = t.getFullYear(); calM = t.getMonth(); calSel = todayISO();
+  renderCalendar();
+}
+function calMove(delta) {
+  const d = new Date(calY, calM + delta, 1);
+  calY = d.getFullYear(); calM = d.getMonth(); calSel = null;
+  renderCalendar();
+}
+function calSelect(iso) {
+  calSel = iso;
+  renderCalendar();
+}
+function renderCalendar() {
+  const {byDay, undated} = calendarRecords();
+  const hol = holidaysOf(calY), today = todayISO();
+  document.getElementById('calMonth').innerHTML = `${calY}年${calM + 1}月<small>R${calY - 2018}</small>`;
+  const firstDow = new Date(calY, calM, 1).getDay();
+  const days = new Date(calY, calM + 1, 0).getDate();
+  let html = '<div class="cal-cell blank"></div>'.repeat(firstDow);
+  for(let d = 1; d <= days; d++) {
+    const iso = calISO(calY, calM, d), dow = (firstDow + d - 1) % 7, recs = byDay[iso] || [];
+    const cls = ['cal-cell', dow === 0 ? 'sun' : '', dow === 6 ? 'sat' : '', hol[iso] ? 'hol' : '', iso === today ? 'today' : '', iso === calSel ? 'sel' : ''].filter(Boolean).join(' ');
+    const holName = hol[iso] ? (hol[iso].length > 5 ? hol[iso].replace('の日', '') : hol[iso]) : '';
+    const maxChips = EXAM_DAYS[iso] ? 1 : 2;
+    html += `<button class="${cls}" onclick="calSelect('${iso}')" aria-label="${calM + 1}月${d}日">
+      <span class="cal-num">${d}</span>
+      ${holName ? `<span class="cal-hol">${holName}</span>` : ''}
+      ${EXAM_DAYS[iso] ? '<span class="cal-exam">試験日</span>' : ''}
+      ${recs.slice(0, maxChips).map(r => `<span class="cal-chip" style="border-left-color:${r.color}">${calShortName(r.g)}</span>`).join('')}
+      ${recs.length > maxChips ? `<span class="cal-more">+${recs.length - maxChips}</span>` : ''}
+    </button>`;
+  }
+  const tail = (7 - (firstDow + days) % 7) % 7;
+  html += '<div class="cal-cell blank"></div>'.repeat(tail);
+  document.getElementById('calGrid').innerHTML = html;
+
+  // 選択した日の内容
+  const dayEl = document.getElementById('calDay');
+  if(calSel && calSel.slice(0, 7) === calISO(calY, calM, 1).slice(0, 7)) {
+    const sd = Number(calSel.slice(8)), sDow = CAL_DOW[new Date(calY, calM, sd).getDay()];
+    const recs = byDay[calSel] || [];
+    const exam = EXAM_DAYS[calSel];
+    dayEl.style.display = '';
+    dayEl.innerHTML = `<h3>${calM + 1}月${sd}日（${sDow}）${hol[calSel] ? `<small>${hol[calSel]}</small>` : ''}</h3>
+      ${exam ? `<div class="cal-row exam"><span class="n">${exam}</span></div>` : ''}
+      ${recs.map(r => calRowHtml(r)).join('')}
+      ${!exam && !recs.length ? '<div class="cal-none">この日に完了した問題はありません</div>' : ''}`;
+  } else {
+    dayEl.style.display = 'none';
+  }
+
+  // この月に完了した問題の一覧
+  const prefix = calISO(calY, calM, 1).slice(0, 8);
+  const monthDays = Object.keys(byDay).filter(k => k.indexOf(prefix) === 0).sort();
+  const count = monthDays.reduce((n, k) => n + byDay[k].length, 0);
+  document.getElementById('calList').innerHTML = `<h3>${calM + 1}月に完了した問題（${count}件）</h3>
+    ${count ? monthDays.map(k => byDay[k].map(r => calRowHtml(r, `${calM + 1}/${Number(k.slice(8))}`)).join('')).join('') : '<div class="cal-none">この月の完了記録はありません</div>'}
+    ${undated ? `<div class="cal-note">※完了日の記録機能ができる前に解き終えた ${undated} 周分は、日付がないためカレンダーに表示できません。</div>` : ''}`;
 }
 
 function showHome() {
@@ -850,12 +1083,21 @@ function markLapDone(gid, lapNum) {
 }
 // 今周の全問（管業免除を含む）に回答し終えたら、その日付を記録する
 function checkLapComplete(g) {
+  if(isCurLapDone(g)) markLapDone(g.id, (state._laps && state._laps[g.id]) || 0);
+}
+function isCurLapDone(g) {
   const cur = (state._cur && state._cur[g.id]) || {};
-  const done = g.questions.every((q, i) => (i in cur) || (isKangyoOn(g) && isExemptQ(g, q)));
-  if(done) markLapDone(g.id, (state._laps && state._laps[g.id]) || 0);
+  return g.questions.every((q, i) => (i in cur) || (isKangyoOn(g) && isExemptQ(g, q)));
 }
 function lapDateOf(gid, lapNum) {
   return fmtWareki(state._lapDates && state._lapDates[gid] && state._lapDates[gid][lapNum]);
+}
+
+// 問題集の色（過去問は年度ごとの色）
+function genreBallColor(g) {
+  const BALL_COLORS = {'7':'#6D4C41','6':'#388E3C','5':'#E65100','4':'#6A1B9A','3':'#C62828','2':'#1565C0','1':'#F9A825'};
+  const m = g.id.match(/^r(\d+)_kakomon$/);
+  return m ? (BALL_COLORS[m[1]] || g.color) : g.color;
 }
 
 // 問題集のアイコン（問題選択画面のカードと間違い一覧で共通）
@@ -917,9 +1159,7 @@ function renderGenreGrid() {
     const savedSess = (state._session && state._session[g.id]) || null;
     const pos = (savedSess && typeof savedSess.qIdx === 'number' && savedSess.qIdx >= 0 && savedSess.qIdx < total)
       ? savedSess.qIdx + 1 : 1;
-    const BALL_COLORS = {'7':'#6D4C41','6':'#388E3C','5':'#E65100','4':'#6A1B9A','3':'#C62828','2':'#1565C0','1':'#F9A825'};
-    const kakomonMatch = g.id.match(/^r(\d+)_kakomon$/);
-    const ballColor = kakomonMatch ? (BALL_COLORS[kakomonMatch[1]] || g.color) : g.color;
+    const ballColor = genreBallColor(g);
     const kakomonIconHtml = genreIconHtml(g);
     const hasProgress = laps > 0 || answered > 0;
     const lapLabel = hasProgress ? `<span style="font-size:10px;font-weight:600;background:${ballColor}22;color:${ballColor};border-radius:6px;padding:1px 6px;margin-left:5px;">${laps + 1}周目</span>` : '';
