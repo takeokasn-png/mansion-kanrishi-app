@@ -1,11 +1,14 @@
-const CACHE_NAME = 'mansionkanrishi-v101';
+const CACHE_NAME = 'mansionkanrishi-v102';
 const ASSETS = [
   '/mansion-kanrishi-app/',
   '/mansion-kanrishi-app/index.html',
   '/mansion-kanrishi-app/questions.js',
   '/mansion-kanrishi-app/laws.js',
   '/mansion-kanrishi-app/manifest.json',
-  '/mansion-kanrishi-app/icon.svg'
+  '/mansion-kanrishi-app/icon.svg',
+  '/mansion-kanrishi-app/apple-touch-icon.png',
+  '/mansion-kanrishi-app/icon-192.png',
+  '/mansion-kanrishi-app/icon-512.png'
 ];
 
 self.addEventListener('install', e => {
