@@ -1010,7 +1010,7 @@ function setKangyo(gid, on) {
 
 // ===== フォルダ分け =====
 const isKakomonGenre = g => /^r\d+_kakomon$/.test(g.id);
-const isR8Genre = g => g.id.indexOf('r8_') === 0;
+const isR8Genre = g => g.id.indexOf('r8_') === 0 && !isKakomonGenre(g);
 const FOLDERS = [
   {id:'kakomon', name:'過去問', icon:'🗂️', color:'#1565C0', match: g => isKakomonGenre(g)},
   {id:'r8', name:'R8年度 問題集', icon:'📚', color:'#4527A0', match: g => isR8Genre(g)},
@@ -1095,7 +1095,7 @@ function lapDateOf(gid, lapNum) {
 
 // 問題集の色（過去問は年度ごとの色）
 function genreBallColor(g) {
-  const BALL_COLORS = {'7':'#6D4C41','6':'#388E3C','5':'#E65100','4':'#6A1B9A','3':'#C62828','2':'#1565C0','1':'#F9A825'};
+  const BALL_COLORS = {'8':'#546E7A','7':'#6D4C41','6':'#388E3C','5':'#E65100','4':'#6A1B9A','3':'#C62828','2':'#1565C0','1':'#F9A825'};
   const m = g.id.match(/^r(\d+)_kakomon$/);
   return m ? (BALL_COLORS[m[1]] || g.color) : g.color;
 }
@@ -1105,12 +1105,14 @@ function genreIconHtml(g) {
   const icons = ['🟤','🟢','🟠','🟣','🔴','🔵','🟡','🏢','📋','📖','🏛️','⚖️','🏗️','📜','💰','🗺️','📐','⚙️','🧰','📕','📗','📘'];
   // R8から始まる問題集は本アイコンで統一し、色違いで並べる
   const R8_BOOKS = ['📕','📗','📘','📙','📔','📓','📒'];
-  const r8Ids = GENRES.filter(x => x.id.indexOf('r8_') === 0).map(x => x.id);
+  const r8Ids = GENRES.filter(isR8Genre).map(x => x.id);
+  // 過去問の玉は年度で決める（問題集の並び位置に左右されない）
+  const KAKOMON_BALLS = {'8':'⚫','7':'🟤','6':'🟢','5':'🟠','4':'🟣','3':'🔴','2':'🔵','1':'🟡'};
   const realIdx = GENRES.indexOf(g);
   const kakomonMatch = g.id.match(/^r(\d+)_kakomon$/);
   return kakomonMatch
     ? `<div class="genre-icon" style="background:${g.color}20;position:relative;">
-         <span style="font-size:1.2em;line-height:1;">${icons[realIdx]}</span>
+         <span style="font-size:1.2em;line-height:1;">${KAKOMON_BALLS[kakomonMatch[1]] || '⚫'}</span>
          <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:13px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);pointer-events:none;">${kakomonMatch[1]}</span>
        </div>`
     : `<div class="genre-icon" style="background:${g.color}20">${r8Ids.indexOf(g.id) >= 0 ? R8_BOOKS[r8Ids.indexOf(g.id) % R8_BOOKS.length] : (icons[realIdx] || '📌')}</div>`;
@@ -2112,8 +2114,9 @@ function loadGenreOrder() {
       return yb - ya;
     });
   try {
-    const saved = JSON.parse(localStorage.getItem('mgr_genre_order_v2'));
-    if(saved && Array.isArray(saved)) {
+    // 保存した並びがなくても過去問は年度降順にする
+    const saved = JSON.parse(localStorage.getItem('mgr_genre_order_v2')) || [];
+    if(Array.isArray(saved)) {
       const savedIds = saved.filter(id => GENRES.findIndex(g => g.id === id) >= 0);
       // 非過去問の保存順を復元（過去問は除外）
       const nonKakomonSaved = savedIds.filter(id => !/^r\d+_kakomon$/.test(id));
