@@ -63,10 +63,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans',sans-serif;bac
 /* ===== HOME ===== */
 #homeScreen{background:linear-gradient(160deg,#1a237e 0%,#283593 60%,#1565c0 100%);}
 .home-header{padding:calc(var(--safe-top) + 14px) 20px 14px;text-align:center;color:#fff;position:relative;}
-.home-header h1{font-size:20px;font-weight:700;letter-spacing:1px;margin-bottom:2px;}
+.home-header h1{font-size:17px;font-weight:700;margin-bottom:2px;padding:0 52px;white-space:nowrap;}
 .home-header p{font-size:20px;opacity:.75;}
-.exam-countdown{margin-top:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:7px 14px;font-size:12px;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;}
-.exam-countdown .exam-date{opacity:.85;}
+.exam-countdown{margin-top:8px;display:flex;flex-direction:column;gap:6px;font-size:12px;color:#fff;}
+.exam-row{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:7px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.exam-row .exam-date{text-align:left;line-height:1.5;}
+.exam-row .exam-date b{display:block;font-size:13px;}
+.exam-row .days-wrap,.exam-row .days-now{flex:none;}
+.exam-countdown .exam-date{opacity:.9;}
 .exam-countdown .days-wrap{display:flex;align-items:baseline;gap:3px;}
 .exam-countdown .days{font-size:26px;font-weight:bold;color:#FFD54F;line-height:1;}
 .exam-countdown .days-unit{font-size:12px;color:#FFD54F;}
@@ -152,6 +156,7 @@ body.dark-mode .fs-opt{color:#9fa8da;}
 .folder-card .genre-icon{font-size:24px;}
 .folder-card .folder-arrow{color:#bbb;font-size:20px;flex-shrink:0;margin-left:2px;}
 .folder-bar{display:flex;align-items:center;gap:10px;color:#fff;}
+.folder-empty{text-align:center;color:#fff;opacity:.8;font-size:14px;padding:40px 16px;grid-column:1/-1;}
 .folder-back{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;}
 .folder-title{font-size:17px;font-weight:700;flex:1;min-width:0;}
 .kangyo-bulk{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 12px;color:#fff;font-size:12px;}
@@ -422,7 +427,7 @@ body.dark-mode .cal-row.exam{color:#ffab91;}
     <button class="edit-btn" id="editBtn" onclick="toggleEditMode()">編集</button>
     <button class="edit-done-btn" id="editDoneBtn" onclick="toggleEditMode()">完了</button>
     <button class="dark-toggle-btn" id="darkToggleBtn" onclick="toggleDarkMode()" style="display:none;position:absolute;top:calc(var(--safe-top) + 50px);right:16px;">🌙 背景を黒に</button>
-    <h1>🏢 マンション管理士</h1>
+    <h1>🏢 宅建士・マンション管理士</h1>
     <p>過去問・問題集・一問一答</p>
     <div class="exam-countdown" id="examCountdown"></div>
   </div>
@@ -431,8 +436,26 @@ body.dark-mode .cal-row.exam{color:#ffab91;}
     <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
   </div>
   <div class="genre-grid" id="genreGrid"></div>
-  <div class="pass-stats">
-    <div class="pass-stats-title">📊 過去10年間の合格実績</div>
+  <div class="pass-stats" data-folder="takken" style="display:none">
+    <div class="pass-stats-title">📊 宅建士 過去10年間の合格実績</div>
+    <table class="pass-stats-table">
+      <tr><th>年度</th><th>受験者数</th><th>合格者数</th><th>合格率</th><th>合格点</th></tr>
+      <tr><td>R7</td><td>245,462名</td><td>45,821名</td><td class="pct">18.7%</td><td class="score">33点</td></tr>
+      <tr><td>R6</td><td>241,436名</td><td>44,992名</td><td class="pct">18.6%</td><td class="score">37点</td></tr>
+      <tr><td>R5</td><td>233,276名</td><td>40,025名</td><td class="pct">17.2%</td><td class="score">36点</td></tr>
+      <tr><td>R4</td><td>226,048名</td><td>38,525名</td><td class="pct">17.0%</td><td class="score">36点</td></tr>
+      <tr><td>R3(12月)</td><td>24,965名</td><td>3,892名</td><td class="pct">15.6%</td><td class="score">34点</td></tr>
+      <tr><td>R3(10月)</td><td>209,749名</td><td>37,579名</td><td class="pct">17.9%</td><td class="score">34点</td></tr>
+      <tr><td>R2(12月)</td><td>35,261名</td><td>4,610名</td><td class="pct">13.1%</td><td class="score">36点</td></tr>
+      <tr><td>R2(10月)</td><td>168,989名</td><td>29,728名</td><td class="pct">17.6%</td><td class="score">38点</td></tr>
+      <tr><td>R1</td><td>220,797名</td><td>37,481名</td><td class="pct">17.0%</td><td class="score">35点</td></tr>
+      <tr><td>H30</td><td>213,993名</td><td>33,360名</td><td class="pct">15.6%</td><td class="score">37点</td></tr>
+      <tr><td>H29</td><td>209,354名</td><td>32,644名</td><td class="pct">15.6%</td><td class="score">35点</td></tr>
+      <tr><td>H28</td><td>198,463名</td><td>30,589名</td><td class="pct">15.4%</td><td class="score">35点</td></tr>
+    </table>
+  </div>
+  <div class="pass-stats" data-folder="mankan" style="display:none">
+    <div class="pass-stats-title">📊 マンション管理士 過去10年間の合格実績</div>
     <table class="pass-stats-table">
       <tr><th>年度</th><th>受験者数</th><th>合格者数</th><th>合格率</th><th>合格点</th></tr>
       <tr><td>R7</td><td>10,984名</td><td>1,210名</td><td class="pct">11.0%</td><td class="score">42点</td></tr>
@@ -735,25 +758,33 @@ function startQuizFromSearch(genreIdx, qIdx) {
   renderQuestion();
 }
 
+// 次の試験日（年月日は日本時間の暦の日付。月は0始まり）
+const NEXT_EXAMS = [
+  {name: '宅建士', date: new Date(2027, 9, 17)},
+  {name: 'マンション管理士', date: new Date(2027, 10, 28)}
+];
 function updateCountdown() {
-  // 日本時間の日付どうしで比較する（'2026-11-29' 形式だと9時扱いになり1日多くなる）
-  const exam = new Date(2026, 10, 29);
-  const today = new Date();
-  today.setHours(0,0,0,0);
-  const diff = Math.round((exam - today) / 86400000);
   const el = document.getElementById('examCountdown');
   if(!el) return;
-  if(diff > 0) {
-    el.innerHTML = `<span class="exam-date">試験日：2026年11月29日（日）</span><span class="days-wrap">あと <span class="days">${diff}</span><span class="days-unit">日</span></span>`;
-  } else if(diff === 0) {
-    el.innerHTML = `<span class="exam-date">試験日：2026年11月29日（日）</span><span class="days" style="font-size:16px">本日試験日！</span>`;
-  } else {
-    el.innerHTML = `<span class="exam-date">試験日：2026年11月29日（日）</span><span>試験終了</span>`;
-  }
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  el.innerHTML = NEXT_EXAMS.map(x => {
+    const diff = Math.round((x.date - today) / 86400000);
+    const label = `${x.date.getFullYear()}年${x.date.getMonth() + 1}月${x.date.getDate()}日（${'日月火水木金土'[x.date.getDay()]}）`;
+    const rest = diff > 0
+      ? `<span class="days-wrap">あと <span class="days">${diff}</span><span class="days-unit">日</span></span>`
+      : diff === 0 ? '<span class="days-now days" style="font-size:16px">本日試験日！</span>'
+      : '<span class="days-now">試験終了</span>';
+    return `<div class="exam-row"><span class="exam-date"><b>${x.name}</b>${label}</span>${rest}</div>`;
+  }).join('');
 }
 
 // ===== カレンダー =====
-const EXAM_DAYS = {'2026-11-29': 'マンション管理士試験'};
+const EXAM_DAYS = {
+  '2026-11-29': {name: 'マンション管理士試験', short: 'マン管'},
+  '2027-10-17': {name: '宅建士試験', short: '宅建'},
+  '2027-11-28': {name: 'マンション管理士試験', short: 'マン管'}
+};
 const CAL_DOW = ['日','月','火','水','木','金','土'];
 let calY = 0, calM = 0, calSel = null;
 
@@ -869,7 +900,7 @@ function renderCalendar() {
     html += `<button class="${cls}" onclick="calSelect('${iso}')" aria-label="${calM + 1}月${d}日">
       <span class="cal-num">${d}</span>
       ${holName ? `<span class="cal-hol">${holName}</span>` : ''}
-      ${EXAM_DAYS[iso] ? '<span class="cal-exam">試験日</span>' : ''}
+      ${EXAM_DAYS[iso] ? `<span class="cal-exam">${EXAM_DAYS[iso].short}</span>` : ''}
       ${recs.slice(0, maxChips).map(r => `<span class="cal-chip" style="border-left-color:${r.color}">${calShortName(r.g)}</span>`).join('')}
       ${recs.length > maxChips ? `<span class="cal-more">+${recs.length - maxChips}</span>` : ''}
     </button>`;
@@ -883,7 +914,7 @@ function renderCalendar() {
   if(calSel && calSel.slice(0, 7) === calISO(calY, calM, 1).slice(0, 7)) {
     const sd = Number(calSel.slice(8)), sDow = CAL_DOW[new Date(calY, calM, sd).getDay()];
     const recs = byDay[calSel] || [];
-    const exam = EXAM_DAYS[calSel];
+    const exam = EXAM_DAYS[calSel] && EXAM_DAYS[calSel].name;
     dayEl.style.display = '';
     dayEl.innerHTML = `<h3>${calM + 1}月${sd}日（${sDow}）${hol[calSel] ? `<small>${hol[calSel]}</small>` : ''}</h3>
       ${exam ? `<div class="cal-row exam"><span class="n">${exam}</span></div>` : ''}
@@ -1013,12 +1044,17 @@ function setKangyo(gid, on) {
 }
 
 // ===== フォルダ分け =====
+// 宅建士の問題は questions.js の問題集に exam:'takken' を付けて追加する
+const isTakkenGenre = g => g.exam === 'takken';
 const isKakomonGenre = g => /^r\d+_kakomon$/.test(g.id);
 const isR8Genre = g => g.id.indexOf('r8_') === 0 && !isKakomonGenre(g);
+// isGroup のフォルダは中にフォルダを持つ。parent は戻り先
 const FOLDERS = [
-  {id:'kakomon', name:'過去問', icon:'🗂️', color:'#1565C0', match: g => isKakomonGenre(g)},
-  {id:'r8', name:'R8年度 問題集', icon:'📚', color:'#4527A0', match: g => isR8Genre(g)},
-  {id:'ichimon', name:'一問一答', icon:'⭕', color:'#2E7D32', match: g => !isKakomonGenre(g) && !isR8Genre(g)},
+  {id:'takken', parent:null, name:'宅建士', icon:'🏠', color:'#00695C', match: isTakkenGenre},
+  {id:'mankan', parent:null, isGroup:true, name:'マンション管理士', icon:'🏢', color:'#1a237e', match: g => !isTakkenGenre(g)},
+  {id:'kakomon', parent:'mankan', name:'過去問', icon:'🗂️', color:'#1565C0', match: g => !isTakkenGenre(g) && isKakomonGenre(g)},
+  {id:'r8', parent:'mankan', name:'R8年度 問題集', icon:'📚', color:'#4527A0', match: g => !isTakkenGenre(g) && isR8Genre(g)},
+  {id:'ichimon', parent:'mankan', name:'一問一答', icon:'⭕', color:'#2E7D32', match: g => !isTakkenGenre(g) && !isKakomonGenre(g) && !isR8Genre(g)},
 ];
 let currentFolder = null;
 try { const f = localStorage.getItem('mgr_folder'); if(FOLDERS.some(x => x.id === f)) currentFolder = f; } catch(e) {}
@@ -1033,10 +1069,9 @@ function goFolderTop() {
   openFolder(null);
   showHome();
 }
-function renderFolderList(grid) {
-  FOLDERS.forEach(f => {
+function renderFolderList(grid, parentId) {
+  FOLDERS.filter(f => f.parent === parentId).forEach(f => {
     const gs = GENRES.filter(f.match);
-    if(!gs.length) return;
     const qs = gs.reduce((n, g) => n + g.questions.length, 0);
     const card = document.createElement('div');
     card.className = 'genre-card folder-card';
@@ -1044,7 +1079,7 @@ function renderFolderList(grid) {
       <div class="genre-icon" style="background:${f.color}20">${f.icon}</div>
       <div class="genre-info">
         <div class="genre-name">${f.name}</div>
-        <div class="genre-meta">${gs.length}冊・${qs.toLocaleString()}問</div>
+        <div class="genre-meta">${gs.length ? `${gs.length}冊・${qs.toLocaleString()}問` : '準備中（問題はこれから追加）'}</div>
       </div>
       <div class="folder-arrow">›</div>`;
     card.onclick = () => openFolder(f.id);
@@ -1054,9 +1089,10 @@ function renderFolderList(grid) {
 function renderFolderHeader(grid, folder) {
   const bar = document.createElement('div');
   bar.className = 'folder-bar';
-  bar.innerHTML = `<button class="folder-back">＜ フォルダ一覧</button><div class="folder-title">${folder.icon} ${folder.name}</div>`;
-  bar.querySelector('.folder-back').onclick = () => openFolder(null);
+  bar.innerHTML = `<button class="folder-back">＜ 戻る</button><div class="folder-title">${folder.icon} ${folder.name}</div>`;
+  bar.querySelector('.folder-back').onclick = () => openFolder(folder.parent);
   grid.appendChild(bar);
+  if(folder.isGroup) return;
   const kt = GENRES.filter(g => folder.match(g) && isKangyoTarget(g) && !isKangyoForced(g));
   if(kt.length) {
     const kOn = kt.filter(isKangyoOn).length;
@@ -1129,11 +1165,20 @@ function renderGenreGrid() {
   else grid.classList.remove('edit-mode');
 
   const folder = FOLDERS.find(x => x.id === currentFolder);
-  // 合格実績表はフォルダ一覧（トップ）だけに表示
-  const stats = document.querySelector('.pass-stats');
-  if(stats) stats.style.display = folder ? 'none' : '';
-  if(!folder) { renderFolderList(grid); return; }
+  // 合格実績表は宅建士・マンション管理士それぞれのフォルダに表示
+  document.querySelectorAll('.pass-stats').forEach(el => {
+    el.style.display = folder && el.dataset.folder === folder.id ? '' : 'none';
+  });
+  if(!folder) { renderFolderList(grid, null); return; }
   renderFolderHeader(grid, folder);
+  if(folder.isGroup) { renderFolderList(grid, folder.id); return; }
+  if(!GENRES.some(folder.match)) {
+    const empty = document.createElement('div');
+    empty.className = 'folder-empty';
+    empty.textContent = 'まだ問題はありません。これから追加します。';
+    grid.appendChild(empty);
+    return;
+  }
 
   const ordered = getOrderedGenres();
 
@@ -2044,7 +2089,7 @@ function showWrongList() {
       list.appendChild(det);
       placed[gid] = true;
     };
-    FOLDERS.forEach(f => {
+    FOLDERS.filter(f => !f.isGroup).forEach(f => {
       const gids = getOrderedGenres().filter(g => f.match(g) && groups[g.id]).map(g => g.id);
       if(!gids.length) return;
       const total = gids.reduce((n, id) => n + groups[id].length, 0);
