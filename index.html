@@ -917,8 +917,12 @@ function isKangyoTarget(g) {
 function isExemptQ(g, q) {
   return isKangyoTarget(g) && q && Number(q.num) >= 46 && Number(q.num) <= 50;
 }
+// 問46〜50の問題文を登録していない問題集は、免除を固定にする（外すと解けないため）
+function isKangyoForced(g) {
+  return isKangyoTarget(g) && g.questions.some(q => q.noText);
+}
 function isKangyoOn(g) {
-  return isKangyoTarget(g) && !!(state._kangyo && state._kangyo[g.id]);
+  return isKangyoTarget(g) && (isKangyoForced(g) || !!(state._kangyo && state._kangyo[g.id]));
 }
 // 免除問題を「正解」として今周の記録に入れる
 function markExemptCorrect(g, origIdx) {
@@ -1053,7 +1057,7 @@ function renderFolderHeader(grid, folder) {
   bar.innerHTML = `<button class="folder-back">＜ フォルダ一覧</button><div class="folder-title">${folder.icon} ${folder.name}</div>`;
   bar.querySelector('.folder-back').onclick = () => openFolder(null);
   grid.appendChild(bar);
-  const kt = GENRES.filter(g => folder.match(g) && isKangyoTarget(g));
+  const kt = GENRES.filter(g => folder.match(g) && isKangyoTarget(g) && !isKangyoForced(g));
   if(kt.length) {
     const kOn = kt.filter(isKangyoOn).length;
     const bulk = document.createElement('div');
@@ -1193,7 +1197,11 @@ function renderGenreGrid() {
       card.onclick = () => startQuiz(realIdx);
     }
     const kbtn = card.querySelector('.kangyo-btn');
-    if(kbtn) kbtn.addEventListener('click', e => { e.stopPropagation(); toggleKangyo(g.id); });
+    if(kbtn) kbtn.addEventListener('click', e => {
+      e.stopPropagation();
+      if(isKangyoForced(g)) { alert('この問題集は問46〜50の問題文がないため、管業免除「有」で固定です。'); return; }
+      toggleKangyo(g.id);
+    });
     if(isEditMode) {
       card.querySelector('.lap-reset-btn').addEventListener('click', e => {
         e.stopPropagation();
@@ -1500,7 +1508,7 @@ function getCurrentKey() {
 // 各項目の記号（ア・イ…）をタップすると ○ → × → なし の順にメモできる（問題を移ると消える）
 // 合格点（過去問は本試験の合格点、R8年度問題集は各模試・答練の合格点）
 const PASS_SCORE = {
-  r7_kakomon:42, r6_kakomon:37, r5_kakomon:36, r4_kakomon:40, r3_kakomon:38, r2_kakomon:36, r1_kakomon:37,
+  r8_kakomon:38, r7_kakomon:42, r6_kakomon:37, r5_kakomon:36, r4_kakomon:40, r3_kakomon:38, r2_kakomon:36, r1_kakomon:37,
   r8_challenge:38, r8_tac_chokuzen1:38, r8_tac_chokuzen_dai2:37, r8_tac_chokuzen_dai3:36, r8_lec_moshi1:35,
 };
 function updatePassLine() {
@@ -1592,6 +1600,13 @@ function renderQuestion() {
   qAnswered = false;
   document.querySelectorAll('#answerBtns .ans-btn').forEach(b => b.disabled = false);
 
+  // 問題文を登録していない問題は選択肢を出さず、そのまま次へ進めるようにする
+  if(q.noText) {
+    document.getElementById('choiceBtns').style.display = 'none';
+    document.getElementById('answerBtns').style.display = 'none';
+    if(isReviewMode) showResultOverlay(true, q);
+  }
+
   // 管業合格者の免除問題：回答不可・正解扱い
   if(!isReviewMode && currentGenreIdx >= 0) {
     const g = GENRES[currentGenreIdx];
@@ -1619,6 +1634,7 @@ function isCorrect4(q, n) {
   return !!q.allCorrect || n === q.answer || (Array.isArray(q.altAnswers) && q.altAnswers.indexOf(n) >= 0);
 }
 function answerLabel4(q) {
+  if(q.noText) return `正解: ${q.answer}`;
   if(q.allCorrect) return '正解: なし（本試験では全員正解の扱い）';
   if(Array.isArray(q.altAnswers) && q.altAnswers.length) {
     return `正解: ${[q.answer, ...q.altAnswers].join('又は')}（本試験ではいずれも正解の扱い）`;
@@ -1647,6 +1663,7 @@ function showResultOverlay(correct, q) {
   }
 
   // 復習ボタン状態
+  revBtn.style.display = q.noText ? 'none' : '';
   const rkey = isReviewMode ? (q._revKey||'') : getCurrentKey();
   const inReview = !!(state._review && state._review[rkey]);
   revBtn.textContent = inReview ? '★ 復習リストに追加済み' : '☆ 復習リストに追加';
