@@ -956,7 +956,7 @@ function isExemptQ(g, q) {
 }
 // 問46〜50の問題文を登録していない問題集は、免除を固定にする（外すと解けないため）
 function isKangyoForced(g) {
-  return isKangyoTarget(g) && g.questions.some(q => q.noText);
+  return isKangyoTarget(g) && g.questions.filter(q => Number(q.num) >= 46 && Number(q.num) <= 50).every(q => q.noText);
 }
 function isKangyoOn(g) {
   return isKangyoTarget(g) && (isKangyoForced(g) || !!(state._kangyo && state._kangyo[g.id]));
@@ -979,6 +979,18 @@ function creditExemptQ(g, idx) {
   markExemptCorrect(g, q.origIdx);
   const num = idx + 1;
   const entry = {num, correct: true, q: q.q, choice: '免'};
+  const i = sessionLog.findIndex(x => x.num === num);
+  if(i >= 0) sessionLog[i] = entry; else sessionLog.push(entry);
+  sessionCorrect = sessionLog.filter(x => x.correct).length;
+  sessionWrong = sessionLog.length - sessionCorrect;
+  saveState();
+}
+// 問題文を省略した問題（統計問題など）は、その問題まで進んだ時点で正解扱いにする
+function creditOmittedQ(g, idx) {
+  const q = currentQuestions[idx];
+  markExemptCorrect(g, q.origIdx);
+  const num = idx + 1;
+  const entry = {num, correct: true, q: q.q, choice: '省'};
   const i = sessionLog.findIndex(x => x.num === num);
   if(i >= 0) sessionLog[i] = entry; else sessionLog.push(entry);
   sessionCorrect = sessionLog.filter(x => x.correct).length;
@@ -1559,7 +1571,7 @@ function getCurrentKey() {
 // 各項目の記号（ア・イ…）をタップすると ○ → × → なし の順にメモできる（問題を移ると消える）
 // 合格点（過去問は本試験の合格点、R8年度問題集は各模試・答練の合格点）
 const PASS_SCORE = {
-  tk_r8_kakomon:33, tk_r7_kakomon:33,
+  tk_r8_kakomon:33, tk_r7_kakomon:33, tk_r6_kakomon:37,
   r8_kakomon:38, r7_kakomon:42, r6_kakomon:37, r5_kakomon:36, r4_kakomon:40, r3_kakomon:38, r2_kakomon:36, r1_kakomon:37,
   r8_challenge:38, r8_tac_chokuzen1:38, r8_tac_chokuzen_dai2:37, r8_tac_chokuzen_dai3:36, r8_lec_moshi1:35,
 };
@@ -1677,6 +1689,12 @@ function renderQuestion() {
       showResultOverlay(true, q);
       const badge = document.getElementById('resultBadge');
       badge.textContent = '✓ ' + exemptName(g) + '（正解扱い）';
+    } else if(q.noText) {
+      creditOmittedQ(g, currentQIdx);
+      updateRateIcon();
+      qAnswered = true;
+      showResultOverlay(true, q);
+      document.getElementById('resultBadge').textContent = '✓ 問題省略（正解扱い）';
     }
   }
 }
@@ -1686,7 +1704,7 @@ function isCorrect4(q, n) {
   return !!q.allCorrect || n === q.answer || (Array.isArray(q.altAnswers) && q.altAnswers.indexOf(n) >= 0);
 }
 function answerLabel4(q) {
-  if(q.noText) return `正解: ${q.answer}`;
+  if(q.noText) return q.omitted ? '正解: －（問題省略）' : `正解: ${q.answer}`;
   if(q.allCorrect) return '正解: なし（本試験では全員正解の扱い）';
   if(Array.isArray(q.altAnswers) && q.altAnswers.length) {
     return `正解: ${[q.answer, ...q.altAnswers].join('又は')}（本試験ではいずれも正解の扱い）`;
