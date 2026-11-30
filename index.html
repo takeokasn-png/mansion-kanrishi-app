@@ -437,9 +437,10 @@ body.dark-mode .cal-row.exam{color:#ffab91;}
   </div>
   <div class="genre-grid" id="genreGrid"></div>
   <div class="pass-stats" data-folder="takken" style="display:none">
-    <div class="pass-stats-title">📊 宅建士 過去10年間の合格実績</div>
+    <div class="pass-stats-title">📊 宅建士 合格実績（H28〜R8）</div>
     <table class="pass-stats-table">
       <tr><th>年度</th><th>受験者数</th><th>合格者数</th><th>合格率</th><th>合格点</th></tr>
+      <tr><td>R8</td><td>246,440名</td><td>45,847名</td><td class="pct">18.6%</td><td class="score">33点</td></tr>
       <tr><td>R7</td><td>245,462名</td><td>45,821名</td><td class="pct">18.7%</td><td class="score">33点</td></tr>
       <tr><td>R6</td><td>241,436名</td><td>44,992名</td><td class="pct">18.6%</td><td class="score">37点</td></tr>
       <tr><td>R5</td><td>233,276名</td><td>40,025名</td><td class="pct">17.2%</td><td class="score">36点</td></tr>
@@ -1558,7 +1559,7 @@ function getCurrentKey() {
 // 各項目の記号（ア・イ…）をタップすると ○ → × → なし の順にメモできる（問題を移ると消える）
 // 合格点（過去問は本試験の合格点、R8年度問題集は各模試・答練の合格点）
 const PASS_SCORE = {
-  tk_r7_kakomon:33,
+  tk_r8_kakomon:33, tk_r7_kakomon:33,
   r8_kakomon:38, r7_kakomon:42, r6_kakomon:37, r5_kakomon:36, r4_kakomon:40, r3_kakomon:38, r2_kakomon:36, r1_kakomon:37,
   r8_challenge:38, r8_tac_chokuzen1:38, r8_tac_chokuzen_dai2:37, r8_tac_chokuzen_dai3:36, r8_lec_moshi1:35,
 };
@@ -2175,10 +2176,10 @@ function loadGenreOrder() {
   // 過去問ジャンル(r\d+_kakomon)は常に年度降順で先頭に固定
   const kakomonIds = GENRES
     .map(g => g.id)
-    .filter(id => /^r\d+_kakomon$/.test(id))
+    .filter(id => /^(?:tk_)?r\d+_kakomon$/.test(id))
     .sort((a, b) => {
-      const ya = parseInt(a.match(/\d+/)[0]);
-      const yb = parseInt(b.match(/\d+/)[0]);
+      const ya = parseInt(a.match(/r(\d+)_/)[1]);
+      const yb = parseInt(b.match(/r(\d+)_/)[1]);
       return yb - ya;
     });
   try {
@@ -2187,8 +2188,8 @@ function loadGenreOrder() {
     if(Array.isArray(saved)) {
       const savedIds = saved.filter(id => GENRES.findIndex(g => g.id === id) >= 0);
       // 非過去問の保存順を復元（過去問は除外）
-      const nonKakomonSaved = savedIds.filter(id => !/^r\d+_kakomon$/.test(id));
-      const newNonKakomon = GENRES.map(g => g.id).filter(id => !/^r\d+_kakomon$/.test(id) && !nonKakomonSaved.includes(id));
+      const nonKakomonSaved = savedIds.filter(id => !/^(?:tk_)?r\d+_kakomon$/.test(id));
+      const newNonKakomon = GENRES.map(g => g.id).filter(id => !/^(?:tk_)?r\d+_kakomon$/.test(id) && !nonKakomonSaved.includes(id));
       const allIds = [...kakomonIds, ...nonKakomonSaved, ...newNonKakomon];
       return allIds.map(id => GENRES.findIndex(g => g.id === id));
     }
