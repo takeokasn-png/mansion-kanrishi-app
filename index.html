@@ -825,6 +825,8 @@ function holidaysOf(y) {
 }
 // カレンダーのマスに入る短い問題集名
 function calShortName(g) {
+  const tk = g.id.match(/^tk_r(\d+)_kakomon$/);
+  if(tk) return '宅R' + tk[1];
   const kk = g.id.match(/^r(\d+)_kakomon$/);
   if(kk) return 'R' + kk[1];
   const name = g.name.replace(/\s*（\d+問）$/, '').replace(/^R\d+\s*/, '');
@@ -942,6 +944,9 @@ function showHome() {
 }
 
 // ===== 管理業務主任者合格者の免除（50問形式の問46〜50＝マンション管理適正化法の5問） =====
+function exemptName(g) {
+  return isTakkenGenre(g) ? '5問免除' : '管業免除';
+}
 function isKangyoTarget(g) {
   return !!g && g.type === '4choice' && g.questions.length === 50;
 }
@@ -1098,7 +1103,7 @@ function renderFolderHeader(grid, folder) {
     const kOn = kt.filter(isKangyoOn).length;
     const bulk = document.createElement('div');
     bulk.className = 'kangyo-bulk';
-    bulk.innerHTML = `<span class="lbl">管業 免除（問46〜50）一括<br><span style="opacity:.7">現在 有 ${kOn}/${kt.length}</span></span>
+    bulk.innerHTML = `<span class="lbl">${folder.id === 'takken' ? '5問免除（登録講習）' : '管業 免除'}（問46〜50）一括<br><span style="opacity:.7">現在 有 ${kOn}/${kt.length}</span></span>
       <button class="${kOn === kt.length ? 'active' : ''}" data-on="1">全部 有</button>
       <button class="${kOn === 0 ? 'active' : ''}" data-on="0">全部 無</button>`;
     bulk.querySelectorAll('button').forEach(b => b.onclick = () => setKangyoBulk(b.dataset.on === '1'));
@@ -1136,7 +1141,7 @@ function lapDateOf(gid, lapNum) {
 // 問題集の色（過去問は年度ごとの色）
 function genreBallColor(g) {
   const BALL_COLORS = {'8':'#546E7A','7':'#6D4C41','6':'#388E3C','5':'#E65100','4':'#6A1B9A','3':'#C62828','2':'#1565C0','1':'#F9A825'};
-  const m = g.id.match(/^r(\d+)_kakomon$/);
+  const m = g.id.match(/^(?:tk_)?r(\d+)_kakomon$/);
   return m ? (BALL_COLORS[m[1]] || g.color) : g.color;
 }
 
@@ -1149,7 +1154,7 @@ function genreIconHtml(g) {
   // 過去問の玉は年度で決める（問題集の並び位置に左右されない）
   const KAKOMON_BALLS = {'8':'⚫','7':'🟤','6':'🟢','5':'🟠','4':'🟣','3':'🔴','2':'🔵','1':'🟡'};
   const realIdx = GENRES.indexOf(g);
-  const kakomonMatch = g.id.match(/^r(\d+)_kakomon$/);
+  const kakomonMatch = g.id.match(/^(?:tk_)?r(\d+)_kakomon$/);
   return kakomonMatch
     ? `<div class="genre-icon" style="background:${g.color}20;position:relative;">
          <span style="font-size:1.2em;line-height:1;">${KAKOMON_BALLS[kakomonMatch[1]] || '⚫'}</span>
@@ -1236,7 +1241,7 @@ function renderGenreGrid() {
         </div>
         ${isEditMode ? `<button class="lap-reset-btn" title="周回リセット">↺ リセット</button>` : ''}
       </div>
-      ${isKangyoTarget(g) ? `<button class="kangyo-btn${kangyoOn ? ' on' : ''}" title="管理業務主任者合格者の免除（問46〜50を正解扱い）">管業<br>${kangyoOn ? '有' : '無'}</button>` : ''}
+      ${isKangyoTarget(g) ? `<button class="kangyo-btn${kangyoOn ? ' on' : ''}" title="${isTakkenGenre(g) ? '登録講習修了者' : '管理業務主任者合格者'}の免除（問46〜50を正解扱い）">${isTakkenGenre(g) ? '免除' : '管業'}<br>${kangyoOn ? '有' : '無'}</button>` : ''}
     `;
     if(!isEditMode) {
       card.onclick = () => startQuiz(realIdx);
@@ -1553,6 +1558,7 @@ function getCurrentKey() {
 // 各項目の記号（ア・イ…）をタップすると ○ → × → なし の順にメモできる（問題を移ると消える）
 // 合格点（過去問は本試験の合格点、R8年度問題集は各模試・答練の合格点）
 const PASS_SCORE = {
+  tk_r7_kakomon:33,
   r8_kakomon:38, r7_kakomon:42, r6_kakomon:37, r5_kakomon:36, r4_kakomon:40, r3_kakomon:38, r2_kakomon:36, r1_kakomon:37,
   r8_challenge:38, r8_tac_chokuzen1:38, r8_tac_chokuzen_dai2:37, r8_tac_chokuzen_dai3:36, r8_lec_moshi1:35,
 };
@@ -1665,11 +1671,11 @@ function renderQuestion() {
       });
       const span = document.createElement('span');
       span.className = 'lap-badge exempt';
-      span.textContent = '管業免除・正解扱い';
+      span.textContent = exemptName(g) + '・正解扱い';
       lapHistEl.appendChild(span);
       showResultOverlay(true, q);
       const badge = document.getElementById('resultBadge');
-      badge.textContent = '✓ 管業免除（正解扱い）';
+      badge.textContent = '✓ ' + exemptName(g) + '（正解扱い）';
     }
   }
 }
